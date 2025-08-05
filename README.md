@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Google SSO Integration with OAuth Token
 
-## Getting Started
+This project demonstrates how to implement Google Single Sign-On (SSO) in a Next.js frontend, which communicates with a Laravel 12 backend using the Socialite package. The frontend captures the user's OAuth token and redirects them to a dashboard upon successful authentication.
 
-First, run the development server:
+## Screenshot
+![Login](login.png)
+![dashboard](dashboard.png)
+![credential key](credential-key.png)
+![allowed host](allow.png)
+## Project Structure
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```md
+root/
+├── pages/
+│   ├── _app.js       # Global styles and Bootstrap setup
+│   ├── index.js      # Google Sign-In page
+│   └── dashboard.js  # Authenticated user dashboard
+├── public/           # Static assets
+├── package.json      # Project dependencies
+└── README.md         # This documentation
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Feature
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. **Google OAuth 2.0 Integration**: Users can sign in using their Google accounts.
+2. **Token Handling**: The frontend captures and stores the OAuth token in `localStorage`.
+3. **Bootstrap Styling**: Minimal UI enhancements using **Bootstrap 5** for a clean, responsive design.
+4. **Error Handling**: Graceful handling of token decoding and `localStorage` issues.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Instruction
 
-## Learn More
+1. **Install Dependencies**
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install next react react-dom bootstrap jwt-decode
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## **Environment Variables**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=your_google_client_id
+NEXT_PUBLIC_LARAVEL_BACKEND_URL=http://your-laravel-backend.com
 
-## Deploy on Vercel
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is open-source under the **MIT License**. See the `LICENSE` file for details.
